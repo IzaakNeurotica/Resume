@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Izaak Gregory — Resume</title>
+  <meta name="description" content="Resume site for Izaak Gregory — customer care, sales, banking support, occupational therapy student, creator." />
+  <style>
+    :root{
+      --bg:#0b0d10; --card:#12161b; --ink:#e8edf2; --muted:#b7c0c9; --brand:#8aa9ff; --accent:#c1ff72;
+      --ring:0 0 0 2px rgba(138,169,255,.25);
+    }
+    html,body{height:100%;}
+    body{margin:0; font:400 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif; color:var(--ink); background:radial-gradient(1200px 800px at 100% -10%, #141a22 0%, #0b0d10 45%) fixed, var(--bg);}    
+    a{color:var(--brand); text-decoration:none}
+    a:hover{ text-decoration:underline }
+    .wrap{max-width:1000px; margin:0 auto; padding:32px;}
+
+    /* Header */
+    header{display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; margin-top:8px;}
+    .title{display:flex; align-items:flex-end; gap:16px}
+    h1{font-size:clamp(28px,4vw,44px); margin:0; letter-spacing:.4px}
+    .subtitle{color:var(--muted); margin:0 0 4px}
+    .chip{font-size:12px; color:#0b0d10; background:linear-gradient(90deg, var(--accent), #7bffb0); padding:6px 10px; border-radius:999px; font-weight:700; letter-spacing:.3px}
+    .links{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:#0f1318; border:1px solid #222a33; border-radius:14px; color:var(--ink); text-decoration:none; transition:.15s;}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--ring)}
+    .btn svg{width:18px; height:18px}
+
+    /* Layout */
+    .grid{display:grid; grid-template-columns:2fr 1fr; gap:24px; margin-top:28px}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} header{grid-template-columns:1fr} .links{justify-content:flex-start} }
+
+    section{background:var(--card); border:1px solid #1c222b; border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    section h2{margin:0 0 10px; font-size:18px; letter-spacing:.3px; text-transform:uppercase; color:#dbe5f1}
+    ul{margin:0; padding-left:18px}
+    li{margin:6px 0}
+
+    .item{display:grid; grid-template-columns:auto 1fr; gap:10px 14px; padding:14px 12px; border-radius:14px;}
+    .item + .item{border-top:1px dashed #273140;}
+    .meta{color:var(--muted); font-size:13px}
+
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px;}
+    .tag{font-size:12px; color:var(--muted); border:1px solid #283140; padding:6px 10px; border-radius:999px}
+
+    footer{color:var(--muted); text-align:center; margin:24px 0 10px}
+
+    /* Print / PDF */
+    @media print{
+      body{background:#fff; color:#000}
+      section, header{box-shadow:none; border:0; background:#fff}
+      .btn, .chip{display:none}
+      a{color:#000; text-decoration:none}
+      .wrap{padding:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div>
+          <h1>Izaak Gregory</h1>
+          <p class="subtitle">Customer Care • Banking Support • Occupational Therapy Student • Bundaberg QLD</p>
+          <span class="chip">Open to roles in customer success, banking/finance support, admin, and IT</span>
+        </div>
+      </div>
+      <div class="links">
+        <a class="btn" href="mailto:izaak.gregory5@gmail.com" aria-label="Email">
+          <!-- mail icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 6-10 7L2 6"/></svg>
+          Email
+        </a>
+        <a class="btn" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <!-- linkedin icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0zM8 8h4.8v2.2h.07c.67-1.27 2.3-2.6 4.73-2.6C21.4 7.6 24 9.7 24 14v10h-5v-8.7c0-2.07-.04-4.73-2.88-4.73-2.88 0-3.32 2.25-3.32 4.58V24H8z"/></svg>
+          LinkedIn
+        </a>
+        <button class="btn" onclick="window.print()" aria-label="Download PDF">
+          <!-- download icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Save PDF
+        </button>
+        <a class="btn" id="vcf" download="Izaak_Gregory.vcf" href="#" aria-label="Download vCard">
+          <!-- id card icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 8h6"/><path d="M15 12h6"/><path d="M15 16h6"/></svg>
+          vCard
+        </a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Customer‑focused professional with experience across telecommunications retail and banking customer care.
+          Strong communicator who thrives in fast‑moving, people‑first roles. Currently studying Occupational Therapy at CQU; equally comfortable rolling up sleeves for operational work or supporting clients with empathy and clear solutions. Hands‑on with tech and creative projects (3D printing, music production), bringing a practical, data‑minded approach to problem solving.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+          <li><strong>Phone:</strong> +61 439 884 735</li>
+          <li><strong>Location:</strong> Bundaberg, QLD</li>
+          <li><strong>LinkedIn:</strong> <a href="#" target="_blank" rel="noopener">linkedin.com/in/your-handle</a></li>
+          <li><strong>Portfolio:</strong> <a href="#" target="_blank" rel="noopener">your-domain.com</a></li>
+          <li><strong>QR (print):</strong> place QR image here when you have your URL</li>
+        </ul>
+        <div class="tagrow" style="margin-top:10px">
+          <span class="tag">Customer Care</span>
+          <span class="tag">Sales</span>
+          <span class="tag">Banking Support</span>
+          <span class="tag">Admin</span>
+          <span class="tag">OT Student</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Music</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="item">
+          <div><strong>Customer Care Consultant</strong></div>
+          <div>
+            Auswide Bank — Bundaberg • 2025
+            <div class="meta">Customer support across home lending & broker support; problem‑solving and clear client communication.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div><strong>Retail Sales Consultant</strong></div>
+          <div>
+            Telstra — Bundaberg • 2024–2025
+            <div class="meta">Customer discovery, solutions selling, service escalations, and satisfaction outcomes.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div><strong>Online Department Team Member</strong></div>
+          <div>
+            Coles — Kensington • 2022–2024
+            <div class="meta">Time‑bound order fulfilment, accuracy, and collaboration with store team.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul>
+          <li>Customer communication, empathy, conflict de‑escalation</li>
+          <li>Sales & service workflows; CRM literacy</li>
+          <li>Admin & documentation; attention to detail</li>
+          <li>Tech‑curious: 3D printing, basic electronics, PC/gaming</li>
+          <li>Creative: music production/DJ, band vocalist (cleans & fry)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="item">
+          <div><strong>Bachelor of Occupational Therapy</strong></div>
+          <div>CQUniversity — Current</div>
+        </div>
+        <div class="item">
+          <div><strong>Prior study</strong></div>
+          <div>Applied Chemistry/Biology; IT (Cybersecurity major) — partial completion</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          <li><strong>3D Printing micro‑workshop:</strong> custom parts, jewellery, small tools; client‑first quoting & fulfilment.</li>
+          <li><strong>Music projects:</strong> drum & bass side project; band vocalist; songwriting and live performance prep.</li>
+          <li><strong>Auto tinkering:</strong> restoring/modding a 2010 Corolla; staged upgrade plan & documentation.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Highlights</h2>
+        <ul>
+          <li>Consistently strong customer satisfaction feedback at Telstra and Auswide.</li>
+          <li>Known for calm, solutions‑first communication under pressure.</li>
+          <li>Data‑minded; builds simple systems (checklists, spreadsheets) to stay organised.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      © <span id="yr"></span> Izaak Gregory • This page is print‑ready for PDF export.
+    </footer>
+  </div>
+
+  <!-- JSON‑LD for better previews/search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Izaak Gregory",
+    "jobTitle": "Customer Care & Sales; Banking Support; OT Student",
+    "address": {"@type":"PostalAddress","addressLocality":"Bundaberg","addressRegion":"QLD","addressCountry":"AU"},
+    "email": "mailto:your.email@example.com",
+    "url": "https://your-domain.com",
+    "sameAs": ["https://www.linkedin.com/in/your-handle"]
+  }
+  </script>
+
+  <script>
+    // year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // build a simple vCard download on the fly
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nN:Gregory;Izaak;;;\nFN:Izaak Gregory\nEMAIL;TYPE=INTERNET:your.email@example.com\nTEL;TYPE=CELL:+61 4XXXXXXXX\nADR;TYPE=HOME:;;Bundaberg;QLD;;Australia\nURL:https://your-domain.com\nEND:VCARD`;
+    const vcfLink = document.getElementById('vcf');
+    vcfLink.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+  </script>
+</body>
+</html>
